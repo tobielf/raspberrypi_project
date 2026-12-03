@@ -1,4 +1,4 @@
-# Smarthomd
+# Smarthomed
 ---
 ## Hardware Connection
 **Using WiringPi number**
