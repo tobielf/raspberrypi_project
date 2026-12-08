@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include <unistd.h>
 #include <errno.h>
 
 #include <wiringPi.h>
@@ -31,7 +32,8 @@ static int pin_dht_11_inner_read(dht_data_st *data);
  */
 int pin_dht_11_read(dht_data_st *data) {
     while (pin_dht_11_inner_read(data) == ENODATA) { 
-        printf("Failed to read data\n");       
+        printf("Failed to read data\n");
+        delay(2000);
     }
     return 0;
 }
@@ -86,7 +88,7 @@ static int pin_dht_11_inner_read(dht_data_st *data)
         if ((i % 2 == 0)) {
             /* shove each bit into the storage bytes */
             dht_bytes[j / ONE_BYTE] <<= 1;
-            if (counter > 16)
+            if (counter > 40)
                 dht_bytes[j / ONE_BYTE] |= 1;
             j++;
         }
