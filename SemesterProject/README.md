@@ -55,21 +55,21 @@ Pin 29
 ## Software Setting
 
 0. Dependencies.
-   This software relies on two libraries to function correctly. It uses [wiringPi](https://github.com/wiringpi/wiringpi) to manipulate devices connected to the GPIO/SPI/I2C. The library runs in userspace and uses a coarse clock, so some devices that require an accurate clock for communication may not work. Future work plans to implement device drivers in the kernel to achieve precise clocking. Please refer to the wiringPi GitHub page to install the library. This software also uses [libevent](https://libevent.org) to build a simple HTTP server and handle other asynchronous events. The following command installs the libevent library.
+   This software relies on two libraries to function correctly. It uses [wiringPi](https://github.com/wiringpi/wiringpi) to manipulate devices connected to the GPIO/SPI/I2C. The library runs in userspace and uses a coarse clock, so some devices that require an accurate clock for communication may not work. Future work plans to implement device drivers in kernel space to achieve precise clocking. Please refer to the wiringPi GitHub page to install the library. This software also uses [libevent](https://libevent.org) to build a simple HTTP server and handle other asynchronous events. The following command installs the libevent library.
 
    ```
    sudo apt install libevent-dev
    ```
 
 1. How to build.
-   Command `make` will take over everything.
+   The `make` command will take care of everything.
    Just go to the folder "src" and type: `make`
 
 2. How to run.
    Run: `sudo ./bin/smarthomed`
-   It will start a web server listening on `<yourIP>:80`. And you can interact with the screen display to check value.
+   It will start a web server listening on `<yourIP>:80`. And you can interact with the screen display to check the value.
 
-3. Send your Siri or Google Assistant request to following URL and it will give you the response.
+3. Send your Siri or Google Assistant request to the following URL, and it will give you the response.
 
 > "LED ON": GET "http://`<Your IP>`/switch/on?led=`<LED Number>`",
 >
@@ -92,11 +92,11 @@ Pin 29
 > Response: 200 OK, data: `{"temperature": 21.5, "humidity": 30%}`
 
 4. How to reuse this module.
-   This project come with the "Doxyfile", which allow 
-   you generate document using doxygen.
+   This project comes with the "Doxyfile", which allows 
+   you to generate documentation using Doxygen.
    With the help of this document, you will know how 
    to use this module. So, you can reuse the code elsewhere.
-   See more about doxygen on: 
+   See more about Doxygen on: 
    <http://www.stack.nl/~dimitri/doxygen/>
 
 5. Demo Video
